@@ -27,6 +27,7 @@ from lib.sensors.base import BaseSensor
 
 # --- Core sensors ---
 from lib.sensors.pose import PoseSensor
+from lib.sensors.location import LocationSensor
 from lib.sensors.depth import DepthSensor
 from lib.sensors.imu import IMUSensor
 from lib.sensors.camera import RGBCamera
@@ -63,6 +64,7 @@ class Sensor:
 
     # --- Core sensors ---
     Pose = PoseSensor
+    Location = LocationSensor
     Depth = DepthSensor
     IMU = IMUSensor
     RGBCamera = RGBCamera

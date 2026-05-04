@@ -32,9 +32,9 @@ SENSOR_MAP = {
 
 rov0 = Rover.BlueROV2(
     name="rov0",
-    location=[0, 0, -20],
-    # location=[14, -23, -276],
-    rotation=[0, 0, 0],
+    location=[0,0,0],
+    # location=[50, 45, -60],
+    rotation=[0, 0, 180],
     control_scheme=0,
 )
 
@@ -65,7 +65,7 @@ controller = KeyboardController()
 
 with holoocean.make(
     scenario_cfg=scenario.to_dict(),
-    show_viewport=False,
+    show_viewport=True,
     ticks_per_sec=30,
     frames_per_sec=True
 ) as env:

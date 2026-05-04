@@ -1,9 +1,9 @@
-# HoloOceanLibrary
+# HoloCoordination
 
-An object-oriented Python library for building **HoloOcean** scenarios without manually writing JSON files.
-Define worlds, agents, and sensors programmatically, export directly to the structure expected by `holoocean.make()`, and control a **BlueROV2** interactively via keyboard.
+An underwater coordination project built on **HoloOcean**.
+It provides reusable scenario-building utilities, rover and sensor factories, and runnable demos for multi-vehicle acoustic coordination experiments.
 
-This library is designed for rapid prototyping, sensor-fusion experiments, and reproducible simulation setups.
+The project is designed for rapid prototyping, sensor-fusion experiments, and reproducible underwater simulation setups.
 
 ---
 
@@ -24,8 +24,8 @@ This library is designed for rapid prototyping, sensor-fusion experiments, and r
 - **Keyboard controller**  
   Pygame-based thruster control for manual BlueROV2 operation.
 
-- **End-to-end demo**  
-  A runnable example showing scenario creation, rendering, sensor visualization, and control.
+- **Coordination demos**  
+  Runnable examples showing scenario creation, acoustic request/response flows, rendering, sensor visualization, and control.
 
 ---
 
@@ -101,6 +101,35 @@ The bundled demo builds a sonar-heavy scenario and maps keyboard input to the Bl
 python src/bluerov_test.py
 ```
 
+## Demo: Two-AUV Acoustic Coordination
+
+This demo spawns two underwater vehicles with `AcousticBeaconSensor` IDs `0` and `1`, moves them apart, periodically sends `MSG_REQX` from `auv0` to `auv1`, waits for the automatic `MSG_RESPX`, and logs the measured response delay and true vehicle distance.
+
+```bash
+conda activate ocean
+python examples/two_rover_acoustic_coordination_demo.py
+```
+
+By default it tries `Dam-Hovering`, then falls back to `SimpleUnderwater-Hovering` and `OpenWater-Hovering`. Outputs are written under `outputs/acoustic_demo/`:
+
+- CSV log: `two_rover_acoustic_coordination_<timestamp>.csv`
+- Optional plots if `matplotlib` is available:
+  - `vehicle_distance_over_time.png`
+  - `latency_over_time.png`
+  - `latency_vs_distance.png`
+
+Useful options:
+
+```bash
+python examples/two_rover_acoustic_coordination_demo.py --duration 180
+python examples/two_rover_acoustic_coordination_demo.py --no-viewport --fast
+python examples/two_rover_acoustic_coordination_demo.py --test-mode
+python examples/two_rover_acoustic_coordination_demo.py --agent-type BlueROV2
+python examples/two_rover_acoustic_coordination_demo.py --dry-run
+```
+
+See [docs/acoustic_message_types.md](docs/acoustic_message_types.md) for the supported HoloOcean acoustic message types and the `MSG_REQX -> MSG_RESPX` request/response sequence used by the demo.
+
 ### What the demo does
 
 - Opens the HoloOcean viewport
@@ -124,7 +153,7 @@ python src/bluerov_test.py
 
 ---
 
-## Library Structure
+## Project Structure
 
 ```text
 lib/
@@ -146,6 +175,7 @@ src/
 
 ### Core Sensors
 - `Pose`
+- `Location`
 - `Depth`
 - `IMU`
 - `RGBCamera`
@@ -204,4 +234,3 @@ print(custom_sonar.to_dict())
 ## License
 
 MIT License — see the `LICENSE` file for details.
-

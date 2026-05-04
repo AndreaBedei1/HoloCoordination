@@ -36,6 +36,10 @@ class World:
         Underwater environment featuring a dam structure.
     Rooms : str
         Closed environment with multiple rooms and corridors.
+    FlatUnderwater : str
+        Large, flat underwater world for long-range tests.
+    Tank : str
+        Small bounded water tank environment.
 
     Examples
     --------
@@ -50,6 +54,8 @@ class World:
     SimpleUnderwater = "SimpleUnderwater"
     Dam = "Dam"
     Rooms = "Rooms"
+    FlatUnderwater = "FlatUnderwater"
+    Tank = "Tank"
 
     @classmethod
     def list_worlds(cls):
@@ -61,4 +67,4 @@ class World:
         list of str
             Names of all worlds defined in this enumeration.
         """
-        return [v for k, v in cls.__dict__.items() if not k.startswith("_")]
+        return [v for k, v in cls.__dict__.items() if not k.startswith("_") and isinstance(v, str)]

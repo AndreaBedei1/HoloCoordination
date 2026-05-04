@@ -136,3 +136,38 @@ class Rover:
             sensors=[s.to_dict() for s in sensors],
         )
 
+    @staticmethod
+    def HoveringAUV(
+        name: str = "auv0",
+        location=None,
+        rotation=None,
+        control_scheme: int = 0,
+        sensors=None,
+    ) -> AgentConfig:
+        """
+        Create a minimal HoveringAUV agent configuration.
+
+        HoloOcean's HoveringAUV supports thruster control, a built-in PD target
+        controller, and acceleration/force-style commands depending on the
+        selected ``control_scheme``. Supplying ``sensors`` keeps this factory
+        small and lets demos define only the sensors they need.
+        """
+        location = location or [0, 0, -5]
+        rotation = rotation or [0, 0, 0]
+
+        if sensors is None:
+            sensors = [
+                Sensor.Location(socket="COM", Hz=30),
+                Sensor.Pose(socket="IMUSocket", Hz=30),
+                Sensor.Velocity(socket="IMUSocket", Hz=30),
+            ]
+
+        return AgentConfig(
+            agent_name=name,
+            agent_type="HoveringAUV",
+            control_scheme=control_scheme,
+            location=location,
+            rotation=rotation,
+            sensors=[s.to_dict() for s in sensors],
+        )
+
